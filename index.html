@@ -147,7 +147,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex:none;padding:6px
   grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:repeat(10,minmax(0,1fr))}
  .cell{aspect-ratio:auto;min-height:0}
  .side{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:6px}
- .side>div:last-child{flex:1 1 auto;min-height:90px;display:flex;flex-direction:column}
+ .side>#logBox{flex:1 1 auto;min-height:90px;display:flex;flex-direction:column}
  .side .log{flex:1 1 0;max-height:none;min-height:40px}
  .side h2{margin:1px 0 6px;padding-bottom:3px}
  .status{min-height:0;padding:9px;margin-bottom:6px}
@@ -168,6 +168,7 @@ h1{font-family:"Cinzel",Georgia,"Times New Roman",serif;font-weight:600}
 #tip::after{content:"";position:absolute;left:var(--ax,50%);bottom:-6px;width:10px;height:10px;background:#1f2a21;
  border-right:1px solid #b99a58;border-bottom:1px solid #b99a58;transform:translateX(-50%) rotate(45deg)}
 #tip.below::after{bottom:auto;top:-6px;border:0;border-left:1px solid #b99a58;border-top:1px solid #b99a58}
+#optBox{margin:4px 0 0;padding-top:8px;border-top:1px solid #9c804655;flex:none}
 #optBox label{cursor:pointer}
 #optBox input{accent-color:#d4b36b;margin:0 7px 0 0;vertical-align:-2px}
 </style></head><body>
@@ -180,13 +181,13 @@ h1{font-family:"Cinzel",Georgia,"Times New Roman",serif;font-weight:600}
 <div id="status" class="status" style="margin-top:9px">Giocatore contro IA. La tua fazione è la Legio Caerulea.</div>
 <div class="actions"><button id="start">Inizia partita</button><button id="swap" class="alt">Scambia fazioni</button><button id="new" class="alt">Nuova partita</button><button id="suggest" disabled>Suggerisci</button><button id="rules" class="alt">Istruzioni</button></div></div>
 <div class="wide row" id="levelBox"><label for="level">Livello IA</label><select id="level"><option value="facile">Facile</option><option value="normale" selected>Normale</option><option value="difficile">Difficile</option></select></div>
-<div class="wide row" id="optBox"><label for="tips"><input type="checkbox" id="tips" checked>Mostra tooltip sulle pedine visibili</label></div>
 <div class="wide" id="setupBox"><h2>Schieramento</h2>
 <p class="info">Clicca due pedine della tua zona per scambiarle, oppure trascinale.</p>
 <div class="row"><label for="style">Modello</label><select id="style"><option value="bilanciato">Bilanciato</option><option value="difensivo">Difensivo (Aquila protetta)</option><option value="aggressivo">Aggressivo</option><option value="casuale">Casuale</option></select></div>
 <div class="actions"><button id="autoPlace" class="alt">Genera schieramento</button><button id="mirror" class="alt">Specchia</button><button id="saveLayout" class="alt">Salva</button><button id="loadLayout" class="alt">Carica</button></div></div>
 <div><h2>Comando</h2><p class="info" id="current"><span class="metric">Fazione blu</span></p><p class="info" id="counts">80 pedine in campo</p><p class="info" id="phase">Fase: schieramento</p></div>
-<div><h2>Registro degli eventi</h2><div id="log" class="log"></div></div>
+<div id="logBox"><h2>Registro degli eventi</h2><div id="log" class="log"></div></div>
+<div class="wide row" id="optBox"><label for="tips"><input type="checkbox" id="tips" checked>Mostra tooltip sulle pedine visibili</label></div>
 </aside></main>
 <footer><span>OFFICINA DEGLI ENIGMI</span><span>VERSIONE 1.2</span></footer>
 <div id="rulesPanel" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
