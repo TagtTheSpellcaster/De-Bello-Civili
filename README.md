@@ -6,7 +6,6 @@ Gioco di strategia a informazione nascosta ambientato nell'antica Roma: due legi
 ![Licenza](https://img.shields.io/badge/licenza-AGPL--3.0-blue)
 ![HTML](https://img.shields.io/badge/HTML-file%20singolo-e34f26?logo=html5&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-f7df1e?logo=javascript&logoColor=black)
-![Librerie](https://img.shields.io/badge/librerie%20JS-nessuna-brightgreen)
 ![Piattaforma](https://img.shields.io/badge/piattaforma-browser%20desktop-lightgrey)
 ![Lingua](https://img.shields.io/badge/lingua-italiano-informational)
 
