@@ -156,7 +156,7 @@ Per esattezza, questa versione **non** implementa:
 
 ## Strategia di gioco
 
-Questa sezione adatta a *De Bello Civili* i principi esposti da Fred B. Campbell Jr. in *The Strategy of Stratego: Deployment, Maneuver, and Siege*. L'analisi originale individua tre aspetti decisivi: schieramento, manovra e assedio. I principi sono applicabili anche a questo gioco, ma vanno interpretati alla luce delle sue unità e delle sue regole specifiche.
+Questa sezione adatta a *De Bello Civili* i principi esposti da Fred B. Campbell Jr. in *The Strategy of Stratego: Deployment, Maneuver, and Siege*. 
 
 ### 1. Schieramento: organizzare tre fronti
 
