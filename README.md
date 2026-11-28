@@ -2,7 +2,7 @@
 
 Gioco di strategia a informazione nascosta ambientato nell'antica Roma: due legioni si affrontano su una plancia 10×10, ciascuna con 40 pedine di cui l'avversario non conosce il grado. Vince chi cattura per primo l'Aquila nemica.
 
-![Versione](https://img.shields.io/badge/versione-1.1-8a6d3b)
+![Versione](https://img.shields.io/badge/versione-1.2-8a6d3b)
 ![Licenza](https://img.shields.io/badge/licenza-AGPL--3.0-blue)
 ![HTML](https://img.shields.io/badge/HTML-file%20singolo-e34f26?logo=html5&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-f7df1e?logo=javascript&logoColor=black)
@@ -10,19 +10,19 @@ Gioco di strategia a informazione nascosta ambientato nell'antica Roma: due legi
 ![Piattaforma](https://img.shields.io/badge/piattaforma-browser%20desktop-lightgrey)
 ![Lingua](https://img.shields.io/badge/lingua-italiano-informational)
 
-[Puoi giocarci qui](https://tagtthespellcaster.github.io/De-Bello-Civili/)
-
 ## Caratteristiche
 
 - Partita giocatore contro IA, in un solo file HTML, senza installazione né librerie JavaScript.
 - Schieramento iniziale libero: scambio con due clic o trascinamento, modelli automatici, specchio, salvataggio e caricamento.
 - Tre livelli di IA (facile, normale, difficile).
 - L'IA **non conosce** i gradi delle tue pedine coperte: li ipotizza solo da ciò che è visibile e dal tuo comportamento (vedi [L'intelligenza artificiale](#lintelligenza-artificiale)).
+- Tooltip con nome e valore sulle pedine visibili (le tue e quelle avversarie già rivelate), attivabili e disattivabili dal pannello «Partita».
 - Pulsante «Suggerisci» che indica una mossa, calcolata anch'essa solo su informazioni pubbliche.
+- Interfaccia che sta interamente nella finestra del browser su desktop.
 
 ## Avvio rapido
 
-1. Scarica `index.html`.
+1. Scarica `De-Bello-Civili-1.2.html`.
 2. Aprilo in un browser moderno (testato con Chromium).
 3. Schiera le pedine, scegli il livello dell'IA e premi **Inizia partita**.
 
