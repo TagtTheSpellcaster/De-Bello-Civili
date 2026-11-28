@@ -10,6 +10,8 @@ Gioco di strategia a informazione nascosta ambientato nell'antica Roma: due legi
 ![Piattaforma](https://img.shields.io/badge/piattaforma-browser%20desktop-lightgrey)
 ![Lingua](https://img.shields.io/badge/lingua-italiano-informational)
 
+[Puoi giocarci qui](https://tagtthespellcaster.github.io/De-Bello-Civili/)
+
 ## Caratteristiche
 
 - Partita giocatore contro IA, in un solo file HTML, senza installazione né librerie JavaScript.
@@ -22,7 +24,7 @@ Gioco di strategia a informazione nascosta ambientato nell'antica Roma: due legi
 
 ## Avvio rapido
 
-1. Scarica `De-Bello-Civili-1.2.html`.
+1. Scarica `index.html`.
 2. Aprilo in un browser moderno (testato con Chromium).
 3. Schiera le pedine, scegli il livello dell'IA e premi **Inizia partita**.
 
