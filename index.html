@@ -768,7 +768,17 @@ document.addEventListener('pointerup',e=>{
 document.addEventListener('pointercancel',()=>{if(drag){const s=drag.src;endDrag();s.classList.remove('dragging')}});
 const TIPS_KEY='deBelloCivili.tooltip.v1';
 let tipsOn=true,tipCell=null;
-function hideTip(){tipCell=null;const t=$('tip');if(t)t.style.display='none'}
+const TIP_DELAY=400;let tipTimer=null,tipPending=null;
+function hideTip(){clearTimeout(tipTimer);tipPending=null;tipCell=null;const t=$('tip');if(t)t.style.display='none'}
+// Ritardo standard prima della comparsa; se un tooltip è già visibile, il passaggio a un'altra pedina è immediato
+function scheduleTip(c){
+ if(tipCell===c||tipPending===c)return;
+ clearTimeout(tipTimer);tipPending=null;
+ if(!tipsOn)return;
+ if($('tip').style.display==='block'){showTip(c);return}
+ tipPending=c;
+ tipTimer=setTimeout(()=>{tipPending=null;if(c.isConnected)showTip(c)},TIP_DELAY);
+}
 function showTip(c){
  if(!tipsOn||(drag&&drag.moved)){hideTip();return}
  if(tipCell===c)return;
@@ -785,7 +795,7 @@ function showTip(c){
  t.style.setProperty('--ax',(r.left+r.width/2-left)+'px');
  if(below)t.className='below';
 }
-$('board').addEventListener('mousemove',e=>{const c=e.target.closest&&e.target.closest('.cell');if(c&&c.dataset.tn)showTip(c);else hideTip()});
+$('board').addEventListener('mousemove',e=>{const c=e.target.closest&&e.target.closest('.cell');if(c&&c.dataset.tn)scheduleTip(c);else hideTip()});
 $('board').addEventListener('mouseleave',hideTip);
 $('tips').onchange=()=>{tipsOn=$('tips').checked;try{localStorage.setItem(TIPS_KEY,tipsOn?'1':'0')}catch(e){}hideTip()};
 function loadTips(){try{if(localStorage.getItem(TIPS_KEY)==='0')tipsOn=false}catch(e){}$('tips').checked=tipsOn}
