@@ -2,14 +2,13 @@
 
 Gioco di strategia a informazione nascosta ambientato nell'antica Roma: due legioni si affrontano su una plancia 10×10, ciascuna con 40 pedine di cui l'avversario non conosce il grado. Vince chi cattura per primo l'Aquila nemica.
 
-![Versione](https://img.shields.io/badge/versione-1.2-8a6d3b)
+![Versione](https://img.shields.io/badge/versione-1.3-8a6d3b)
 ![Licenza](https://img.shields.io/badge/licenza-AGPL--3.0-blue)
 ![HTML](https://img.shields.io/badge/HTML-file%20singolo-e34f26?logo=html5&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-f7df1e?logo=javascript&logoColor=black)
+![Librerie](https://img.shields.io/badge/librerie%20JS-nessuna-brightgreen)
 ![Piattaforma](https://img.shields.io/badge/piattaforma-browser%20desktop-lightgrey)
 ![Lingua](https://img.shields.io/badge/lingua-italiano-informational)
-
-[Puoi giocarci qui](https://tagtthespellcaster.github.io/De-Bello-Civili/)
 
 ## Caratteristiche
 
@@ -17,13 +16,16 @@ Gioco di strategia a informazione nascosta ambientato nell'antica Roma: due legi
 - Schieramento iniziale libero: scambio con due clic o trascinamento, modelli automatici, specchio, salvataggio e caricamento.
 - Tre livelli di IA (facile, normale, difficile).
 - L'IA **non conosce** i gradi delle tue pedine coperte: li ipotizza solo da ciò che è visibile e dal tuo comportamento (vedi [L'intelligenza artificiale](#lintelligenza-artificiale)).
-- Tooltip con nome e valore sulle pedine visibili (le tue e quelle avversarie già rivelate), attivabili e disattivabili dal pannello «Partita».
+- Tooltip con nome e valore sulle pedine visibili (le tue e quelle avversarie già rivelate), attivabili e disattivabili dal riquadro «Opzioni» in fondo al pannello laterale.
+- Nessun registro degli eventi: le mosse dell'IA non vengono descritte a testo, perché indicherebbero il grado della pedina mossa.
+- Opzione «Pedine di nuovo coperte dopo lo scontro» (disattivata di default): vedi la sezione sulle informazioni nascoste.
+- Opzione «Valori bassi più forti» (disattivata di default): inverte la numerazione dei gradi.
 - Pulsante «Suggerisci» che indica una mossa, calcolata anch'essa solo su informazioni pubbliche.
 - Interfaccia che sta interamente nella finestra del browser su desktop.
 
 ## Avvio rapido
 
-1. Scarica `index.html`.
+1. Scarica `De-Bello-Civili-1.3.html`.
 2. Aprilo in un browser moderno (testato con Chromium).
 3. Schiera le pedine, scegli il livello dell'IA e premi **Inizia partita**.
 
@@ -52,7 +54,7 @@ La plancia è una griglia di 10×10 caselle. Al centro si trovano due laghi di 2
 
 ### 4. Le pedine
 
-Ciascuna legione dispone di 40 pedine. Il grado più alto prevale in combattimento (con le eccezioni descritte più avanti).
+Ciascuna legione dispone di 40 pedine. Per impostazione predefinita il grado più alto prevale in combattimento (con le eccezioni descritte più avanti). Con l'opzione «Valori bassi più forti» la numerazione è invertita: il Legato diventa 1, il Tribuno laticlavio 2, … il Geniere 8, il Legionario 9, lo Speculator 10. Cambia solo il numero mostrato (icone, tooltip, regole); nomi e meccaniche restano gli stessi. In questo README i gradi sono indicati con la numerazione predefinita.
 
 | Grado | Unità | Quantità | Mobilità |
 |---|---|---|---|
@@ -105,7 +107,7 @@ Per giocare: seleziona una tua pedina mobile; le destinazioni possibili si evide
 
 Si attacca spostando una propria pedina mobile su una casella occupata da una pedina avversaria. Un attacco non è mai obbligatorio.
 
-Quando avviene uno scontro, **entrambe le pedine coinvolte vengono rivelate** e restano scoperte per tutta la partita. L'esito è il seguente:
+Quando avviene uno scontro, **entrambe le pedine coinvolte vengono rivelate** e restano scoperte per tutta la partita (salvo l'opzione «Pedine di nuovo coperte dopo lo scontro», descritta sotto). L'esito è il seguente:
 
 | Situazione | Esito |
 |---|---|
@@ -130,6 +132,7 @@ Il cuore del gioco è la gestione dell'informazione.
 
 - Si conosce con certezza un grado avversario solo dopo che la pedina ha preso parte a uno scontro.
 - Tutto il resto si deduce: una pedina che non si è mai mossa potrebbe essere un Tribolo o l'Aquila; una pedina che ha percorso più caselle in una mossa è per forza un Legionario (2); una pedina che si avvicina con decisione a una pedina nota potrebbe essere di grado superiore, oppure un bluff.
+- Con l'opzione «Pedine di nuovo coperte dopo lo scontro» le pedine tornano coperte non appena lo scontro è risolto: al momento dello scontro un riquadro temporaneo (circa 3,5 secondi) mostra le due pedine e l'esito, poi bisogna ricordare i gradi a memoria. L'opzione riguarda solo la visualizzazione: l'IA conserva sempre l'informazione, e anche «Suggerisci» e i tooltip smettono di usare i gradi avversari rivelati.
 - Una pedina rivelata non può più bluffare: conviene usare i gradi alti per eliminare i gradi bassi noti, e tenere nascosti i gradi alti il più a lungo possibile.
 - Contare le pedine rivelate e perse da ciascuna parte permette di sapere quali gradi sono ancora in campo.
 
@@ -151,78 +154,6 @@ Per esattezza, questa versione **non** implementa:
 - Conserva i Geniere per i momenti in cui un Tribolo è davvero sospetto: l'IA, a livello difficile, deduce molto dalle pedine che restano ferme.
 - Usa i Legionari come esploratori per scoprire i gradi nemici; ricorda però che una mossa a lunga distanza ne tradisce l'identità.
 - Tieni lo Speculator vicino al Legato nemico solo se ne hai individuato la posizione; altrimenti è la pedina più vulnerabile in campo.
-
----
-
-## Strategia di gioco
-
-Questa sezione adatta a *De Bello Civili* i principi esposti da Fred B. Campbell Jr. in *The Strategy of Stratego: Deployment, Maneuver, and Siege*. 
-
-### 1. Schieramento: organizzare tre fronti
-
-I due laghi dividono il campo in tre settori: **fronte sinistro**, **fronte centrale** e **fronte destro**. La disposizione iniziale dovrebbe tener conto di questa separazione: finché non si apre un passaggio nella propria linea avanzata, trasferire forze da un settore all'altro è lento e difficile.
-
-- **Distribuisci le forze su tutti e tre i fronti.** Evita di concentrare quasi tutte le unità forti su un solo lato: un attacco avversario sull'altro fronte potrebbe trovare una difesa incapace di reagire.
-- **Mantieni una composizione equilibrata in ciascun settore.** Ogni fronte dovrebbe disporre di unità in grado di sostenere uno scontro, di unità meno preziose da impiegare nelle esplorazioni e di almeno qualche possibilità di contrastare le unità specializzate avversarie.
-- **Colloca il Legato e il Tribuno laticlavio in posizione centrale.** Sono le unità di grado più alto: dal settore centrale possono essere trasferite più facilmente verso il fronte che ne ha bisogno, una volta aperta la linea di manovra.
-- **Non rendere prevedibile la posizione delle unità immobili.** Una concentrazione di Triboli può suggerire all'avversario la posizione dell'Aquila. La protezione deve essere efficace, ma non necessariamente simmetrica o immediatamente riconoscibile.
-
-La disposizione a colonne non è uno schema rigido: è un criterio per evitare che un fronte rimanga privo di risorse prima che la manovra trasversale sia possibile.
-
-### 2. La linea di manovra: aprire il campo
-
-Il principio operativo più importante dell'articolo originale è la *maneuver line*, la linea di manovra. In questa versione corrisponde alla **fila della propria zona di schieramento immediatamente adiacente ai laghi**: la quarta fila contando dal bordo più vicino al giocatore.
-
-All'inizio questa fila è occupata dalle proprie pedine. Finché resta bloccata, i tre settori sono sostanzialmente isolati. La priorità iniziale consiste quindi nel liberarla:
-
-1. Sposta in avanti le pedine che occupano la fila, creando spazi liberi.
-2. Fai avanzare le unità delle tre colonne senza impegnare subito tutte le forze in combattimenti rischiosi.
-3. Quando si aprono varchi, sposta lateralmente le pedine retrostanti e redistribuiscile nei settori che ne hanno bisogno.
-4. Una volta liberata la fila, usala per trasferire rinforzi da un fronte all'altro.
-
-**Finché la linea di manovra non è aperta, privilegia una condotta prudente.** Un attacco prematuro può impegnare le unità migliori in un settore dal quale non riusciranno a raggiungere in tempo un altro fronte. Dopo aver aperto la linea, invece, puoi reagire più rapidamente alle minacce e concentrare le forze dove la difesa avversaria è più debole.
-
-### 3. La fortezza: difendere l'Aquila
-
-I Triboli svolgono la funzione delle bombe di *Stratego*: sono immobili e distruggono qualsiasi unità che li attacchi, tranne il Geniere. L'Aquila dovrebbe quindi essere collocata nella fila più arretrata, protetta da una cintura di Triboli.
-
-- **Usa una parte dei Triboli come barriera immediata.** Tre Triboli possono formare il nucleo della difesa attorno all'Aquila.
-- **Non lasciare gli altri Triboli inutilizzati o collocarli tutti in modo da indicare chiaramente la fortezza.** Posizioni secondarie possono proteggere gli accessi e rendere meno sicura l'identificazione dell'obiettivo.
-- **Difendi i Triboli dai Genieri.** Il Geniere è l'unica unità che può rimuoverli senza essere eliminata. Le unità di grado superiore al Geniere possono quindi essere impiegate come guardia o riserva per intercettare gli incursori.
-- **Non affidare la difesa a una sola pedina.** Se i Genieri avversari riescono a eliminare i Triboli senza essere fermati, la posizione dell'Aquila diventa progressivamente più vulnerabile.
-
-La fortezza non deve necessariamente essere nascosta: deve essere difficile da espugnare. Una difesa efficace costringe l'avversario a impiegare i Genieri e a proteggerli, esponendo così altre unità e rivelando informazioni.
-
-### 4. L'assedio: proteggere i Genieri e scegliere il momento
-
-La conquista dell'Aquila avversaria richiede di individuare e rimuovere i Triboli che la proteggono. Il Geniere è quindi una risorsa essenziale: perderlo senza aver aperto un varco può rendere molto più difficile l'assalto finale.
-
-- **Non mandare mai un Geniere da solo verso una posizione sospetta.** Accompagnalo con un'unità capace di affrontare le pedine che potrebbero difendere i Triboli.
-- **Non sacrificare i Genieri per attacchi esplorativi poco informativi.** Prima di impegnarli, cerca di capire quali settori sono difesi e quali unità avversarie sono già state rivelate.
-- **Avanza per obiettivi successivi.** Prima individua un possibile accesso alla fortezza, poi rimuovi i Triboli che lo bloccano e infine proteggi il passaggio verso l'Aquila.
-- **Tieni conto delle unità rimaste.** Quando la partita si avvicina alla fase finale, il conteggio delle pedine rivelate e catturate permette di restringere le possibilità: sapere quanti Genieri, Triboli e unità di alto grado sono ancora in gioco cambia le decisioni possibili.
-
-L'assedio è spesso una fase avanzata della partita, quando sono state eliminate molte pedine e il campo è più aperto. Conservare i Genieri fino a quel momento può fare la differenza tra un attacco ancora possibile e una fortezza ormai imprendibile.
-
-### 5. Impiego delle unità speciali
-
-Le indicazioni dell'articolo su *Stratego* vanno adattate con particolare attenzione, perché le unità di *De Bello Civili* non hanno tutte le stesse funzioni.
-
-- **Legionario (2): ricognizione e mobilità.** È l'unica unità che può percorrere più caselle in linea retta. Può sondare un corridoio, raggiungere rapidamente un settore e sfruttare le aperture nel campo avversario. Il movimento lungo, però, ne rivela immediatamente l'identità: dopo averlo usato, l'avversario sa che quella pedina è un Legionario.
-- **Speculator (1): minaccia contro il Legato.** Non è uno scout a lunga distanza: si muove di una sola casella. Il suo valore consiste nella regola speciale che gli permette di eliminare il Legato se è lui ad attaccare per primo. Evita di esporlo senza aver individuato o almeno sospettato la posizione del Legato avversario.
-- **Genieri (3): apertura della fortezza.** Sono indispensabili per rimuovere i Triboli. La loro perdita prematura riduce le possibilità di conquistare un'Aquila ben protetta.
-- **Unità di grado elevato: riserva e deterrenza.** Legato, Tribuno laticlavio e ufficiali inferiori vanno impiegati per vincere gli scontri importanti, ma senza rivelarli inutilmente. Una volta identificati, non possono più sfruttare l'incertezza sul proprio grado.
-
-### 6. Informazione, bluff e memoria
-
-La forza di una pedina coperta non dipende soltanto dal suo grado, ma anche da ciò che l'avversario crede che quel grado possa essere.
-
-- **Non rivelare gratuitamente le unità più forti.** Un'unità di alto grado ancora coperta può scoraggiare un attacco; una volta rivelata, l'avversario può pianificare come evitarla o neutralizzarla.
-- **Usa le unità meno preziose per raccogliere informazioni**, ma valuta il costo di ogni scambio: un attacco perso può comunque essere utile se identifica una pedina decisiva.
-- **Registra mentalmente le informazioni acquisite.** Le pedine rivelate, quelle eliminate e quelle che hanno effettuato movimenti incompatibili con Triboli e Aquila permettono di ricostruire progressivamente l'inventario avversario.
-- **Interpreta i comportamenti senza considerarli prove.** Una pedina che arretra davanti a un ufficiale potrebbe essere più debole, ma potrebbe anche voler indurre a un inseguimento. Una pedina che resta ferma potrebbe essere un Tribolo o l'Aquila, ma potrebbe anche essere un'unità mobile mantenuta deliberatamente in posizione.
-
-In *De Bello Civili* l'informazione è incompleta per entrambi i giocatori. La memoria delle rivelazioni e la capacità di distinguere i fatti dalle supposizioni sono quindi parte integrante della strategia.
 
 ---
 
@@ -251,7 +182,7 @@ Il livello si può cambiare in qualsiasi momento dal selettore «Livello IA».
 - Un solo file HTML con CSS e JavaScript incorporati; nessun *build step*.
 - Le immagini delle pedine e la texture dell'acqua sono incorporate nel file come dati `data:`.
 - Layout adattivo: su desktop la plancia occupa tutta l'altezza disponibile senza scorrimento della pagina; sotto i 900 px di larghezza si passa a un layout a colonna singola.
-- Dati nel `localStorage`: `deBelloCivili.schieramento.v1` e `deBelloCivili.livello.v1`.
+- Dati nel `localStorage`: `deBelloCivili.schieramento.v1` e `deBelloCivili.livello.v1`, `deBelloCivili.tooltip.v1`, `deBelloCivili.coperte.v1` e `deBelloCivili.ordine.v1`.
 
 ## Licenza
 
