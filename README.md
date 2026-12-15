@@ -2,7 +2,7 @@
 
 Gioco di strategia a informazione nascosta ambientato nell'antica Roma: due legioni si affrontano su una plancia 10×10, ciascuna con 40 pedine di cui l'avversario non conosce il grado. Vince chi cattura per primo l'Aquila nemica.
 
-![Versione](https://img.shields.io/badge/versione-1.3-8a6d3b)
+![Versione](https://img.shields.io/badge/versione-1.4-8a6d3b)
 ![Licenza](https://img.shields.io/badge/licenza-AGPL--3.0-blue)
 ![HTML](https://img.shields.io/badge/HTML-file%20singolo-e34f26?logo=html5&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-f7df1e?logo=javascript&logoColor=black)
@@ -16,7 +16,9 @@ Gioco di strategia a informazione nascosta ambientato nell'antica Roma: due legi
 - Schieramento iniziale libero: scambio con due clic o trascinamento, modelli automatici, specchio, salvataggio e caricamento.
 - Tre livelli di IA (facile, normale, difficile).
 - L'IA **non conosce** i gradi delle tue pedine coperte: li ipotizza solo da ciò che è visibile e dal tuo comportamento (vedi [L'intelligenza artificiale](#lintelligenza-artificiale)).
-- Tooltip con nome e valore sulle pedine visibili (le tue e quelle avversarie già rivelate), attivabili e disattivabili dal riquadro «Opzioni» in fondo al pannello laterale.
+- Tooltip con nome e valore sulle pedine visibili (le tue e quelle avversarie già rivelate), attivabili e disattivabili dalla finestra «Opzioni».
+- Finestra «Opzioni» (pulsante a ruota raggiata accanto al titolo «Partita»), semitrasparente, con interruttori on/off: tooltip, finestra dello scontro, pedine coperte dopo lo scontro, ordine di potenza. Si chiude con «Chiudi», con un clic all'esterno o con Esc.
+- Opzione «Finestra dello scontro» (disattivata di default): mostra per circa 3,5 secondi le due pedine e l'esito di ogni scontro. Con «Pedine coperte dopo lo scontro» attiva, la finestra è sempre attiva e non si può disattivare.
 - Nessun registro degli eventi: le mosse dell'IA non vengono descritte a testo, perché indicherebbero il grado della pedina mossa.
 - Opzione «Pedine di nuovo coperte dopo lo scontro» (disattivata di default): vedi la sezione sulle informazioni nascoste.
 - Opzione «Valori bassi più forti» (disattivata di default): inverte la numerazione dei gradi.
@@ -25,7 +27,7 @@ Gioco di strategia a informazione nascosta ambientato nell'antica Roma: due legi
 
 ## Avvio rapido
 
-1. Scarica `De-Bello-Civili-1.3.html`.
+1. Scarica `De-Bello-Civili-1.4.html`.
 2. Aprilo in un browser moderno (testato con Chromium).
 3. Schiera le pedine, scegli il livello dell'IA e premi **Inizia partita**.
 
@@ -132,7 +134,7 @@ Il cuore del gioco è la gestione dell'informazione.
 
 - Si conosce con certezza un grado avversario solo dopo che la pedina ha preso parte a uno scontro.
 - Tutto il resto si deduce: una pedina che non si è mai mossa potrebbe essere un Tribolo o l'Aquila; una pedina che ha percorso più caselle in una mossa è per forza un Legionario (2); una pedina che si avvicina con decisione a una pedina nota potrebbe essere di grado superiore, oppure un bluff.
-- Con l'opzione «Pedine di nuovo coperte dopo lo scontro» le pedine tornano coperte non appena lo scontro è risolto: al momento dello scontro un riquadro temporaneo (circa 3,5 secondi) mostra le due pedine e l'esito, poi bisogna ricordare i gradi a memoria. L'opzione riguarda solo la visualizzazione: l'IA conserva sempre l'informazione, e anche «Suggerisci» e i tooltip smettono di usare i gradi avversari rivelati.
+- Con l'opzione «Pedine di nuovo coperte dopo lo scontro» le pedine tornano coperte non appena lo scontro è risolto: al momento dello scontro la finestra dello scontro (circa 3,5 secondi, sempre attiva in questa modalità) mostra le due pedine e l'esito, poi bisogna ricordare i gradi a memoria. L'opzione riguarda solo la visualizzazione: l'IA conserva sempre l'informazione, e anche «Suggerisci» e i tooltip smettono di usare i gradi avversari rivelati.
 - Una pedina rivelata non può più bluffare: conviene usare i gradi alti per eliminare i gradi bassi noti, e tenere nascosti i gradi alti il più a lungo possibile.
 - Contare le pedine rivelate e perse da ciascuna parte permette di sapere quali gradi sono ancora in campo.
 
@@ -182,7 +184,7 @@ Il livello si può cambiare in qualsiasi momento dal selettore «Livello IA».
 - Un solo file HTML con CSS e JavaScript incorporati; nessun *build step*.
 - Le immagini delle pedine e la texture dell'acqua sono incorporate nel file come dati `data:`.
 - Layout adattivo: su desktop la plancia occupa tutta l'altezza disponibile senza scorrimento della pagina; sotto i 900 px di larghezza si passa a un layout a colonna singola.
-- Dati nel `localStorage`: `deBelloCivili.schieramento.v1` e `deBelloCivili.livello.v1`, `deBelloCivili.tooltip.v1`, `deBelloCivili.coperte.v1` e `deBelloCivili.ordine.v1`.
+- Dati nel `localStorage`: `deBelloCivili.schieramento.v1` e `deBelloCivili.livello.v1`, `deBelloCivili.tooltip.v1`, `deBelloCivili.coperte.v1`, `deBelloCivili.finestra.v1` e `deBelloCivili.ordine.v1`.
 
 ## Licenza
 

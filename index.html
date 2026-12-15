@@ -166,23 +166,42 @@ h1{font-family:"Cinzel",Georgia,"Times New Roman",serif;font-weight:600}
 #clash img{height:clamp(54px,9vh,92px);width:auto;display:block}
 #clash .vs{font:600 14px "Cinzel",Georgia,serif;color:#efd89d}
 #clash .res{display:block;margin-top:4px;color:#efd89d}
+.hrow{display:flex;align-items:center;justify-content:space-between}
+#optBtn{padding:3px 9px;display:inline-flex;align-items:center;justify-content:center;font-size:0}
+#optPanel{display:none;position:fixed;inset:0;z-index:30;align-items:center;justify-content:center;padding:16px;background:#00000026}
+#optPanel.open{display:flex}
+.opt-win{width:min(460px,100%);max-height:90vh;overflow:auto;padding:18px 22px 10px;color:#f3ecd6;
+ background:rgba(24,33,25,.70);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+ border:4px ridge #947647cc;box-shadow:0 14px 50px #000a}
+.opt-win .rules-head h2{font-size:23px}
+label.opt{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 2px;cursor:pointer;
+ border-bottom:1px solid #ffffff22;position:relative}
+label.opt:last-child{border-bottom:0}
+.otxt{display:block}.otxt b{display:block;font:600 14px "Cinzel",Georgia,serif;letter-spacing:.4px;color:#efd89d}
+.otxt small{display:block;margin-top:2px;font:12px/1.35 Georgia,serif;color:#e0dac6}
+label.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.sw{flex:none;position:relative;width:46px;height:24px;border-radius:12px;background:#1a211b;border:1px solid #8d956e;
+ transition:background .15s,border-color .15s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;
+ background:linear-gradient(#f4ead0,#b9a06a);box-shadow:0 1px 3px #000a;transition:transform .15s}
+label.opt input:checked+.sw{background:linear-gradient(#e4ce8e,#a98943);border-color:#d2b568}
+label.opt input:checked+.sw::after{transform:translateX(22px);background:linear-gradient(#fffaf0,#dcc88f)}
+label.opt input:focus-visible+.sw{outline:2px solid #efd89d;outline-offset:2px}
+label.opt input:disabled+.sw{opacity:.55}
+label.opt:has(input:disabled){cursor:default}
 #tip b{display:block;color:#efd89d;font:600 14px/1.3 "Cinzel",Georgia,serif;letter-spacing:.5px}
 #tip span{color:#c7c3ae;font-size:12px}
 #tip::after{content:"";position:absolute;left:var(--ax,50%);bottom:-6px;width:10px;height:10px;background:#1f2a21;
  border-right:1px solid #b99a58;border-bottom:1px solid #b99a58;transform:translateX(-50%) rotate(45deg)}
 #tip.below::after{bottom:auto;top:-6px;border:0;border-left:1px solid #b99a58;border-top:1px solid #b99a58}
-#optBox{margin:auto 0 0;padding-top:8px;border-top:1px solid #9c804655;flex:none}
-#optBox h2{margin:0 0 4px}
-#optBox label{display:block;margin:3px 0}
-#optBox label{cursor:pointer}
-#optBox input{accent-color:#d4b36b;margin:0 7px 0 0;vertical-align:-2px}
+
 </style></head><body>
 <header><h1>DE BELLO CIVILI</h1><p>Gioco di strategia ambientato nell’antica Roma</p></header>
 <main>
 <section class="panel"><div class="boardwrap"><div id="board" class="board"></div></div>
 </section>
 <aside class="panel side">
-<div class="wide"><h2>Partita</h2>
+<div class="wide"><h2 class="hrow">Partita<button id="optBtn" class="alt icon" aria-label="Opzioni" title="Opzioni"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.2"/><circle cx="12" cy="12" r="2"/><path d="M12 5.8V10M12 14v4.2M5.8 12H10M14 12h4.2M7.6 7.6l2.9 2.9M13.5 13.5l2.9 2.9M16.4 7.6l-2.9 2.9M10.5 13.5l-2.9 2.9"/><path stroke-width="2.6" d="M12 1.8v2.2M12 20v2.2M1.8 12H4M20 12h2.2M4.8 4.8l1.6 1.6M17.6 17.6l1.6 1.6M19.2 4.8l-1.6 1.6M6.4 17.6l-1.6 1.6"/></svg></button></h2>
 <div id="status" class="status" style="margin-top:9px">Giocatore contro IA. La tua fazione è la Legio Caerulea.</div>
 <div class="actions"><button id="start">Inizia partita</button><button id="swap" class="alt">Scambia fazioni</button><button id="new" class="alt">Nuova partita</button><button id="suggest" disabled>Suggerisci</button><button id="rules" class="alt">Istruzioni</button></div></div>
 <div class="wide row" id="levelBox"><label for="level">Livello IA</label><select id="level"><option value="facile">Facile</option><option value="normale" selected>Normale</option><option value="difficile">Difficile</option></select></div>
@@ -191,12 +210,8 @@ h1{font-family:"Cinzel",Georgia,"Times New Roman",serif;font-weight:600}
 <div class="row"><label for="style">Modello</label><select id="style"><option value="bilanciato">Bilanciato</option><option value="difensivo">Difensivo (Aquila protetta)</option><option value="aggressivo">Aggressivo</option><option value="casuale">Casuale</option></select></div>
 <div class="actions"><button id="autoPlace" class="alt">Genera schieramento</button><button id="mirror" class="alt">Specchia</button><button id="saveLayout" class="alt">Salva</button><button id="loadLayout" class="alt">Carica</button></div></div>
 <div><h2>Comando</h2><p class="info" id="current"><span class="metric">Fazione blu</span></p><p class="info" id="counts">80 pedine in campo</p><p class="info" id="phase">Fase: schieramento</p></div>
-<div class="wide" id="optBox"><h2>Opzioni</h2>
-<label for="tips"><input type="checkbox" id="tips" checked>Mostra tooltip sulle pedine visibili</label>
-<label for="cover"><input type="checkbox" id="cover">Pedine di nuovo coperte dopo lo scontro</label>
-<label for="order"><input type="checkbox" id="order">Valori bassi più forti (1 = massimo)</label></div>
 </aside></main>
-<footer><span>OFFICINA DEGLI ENIGMI</span><span>VERSIONE 1.3</span></footer>
+<footer><span>OFFICINA DEGLI ENIGMI</span><span>VERSIONE 1.4</span></footer>
 <div id="rulesPanel" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
  <div class="rules-scroll">
   <div class="rules-head"><h2 id="rulesTitle">Commentarii · Regole di gioco</h2><button id="closeRules" class="alt">Chiudi</button></div>
@@ -213,6 +228,13 @@ h1{font-family:"Cinzel",Georgia,"Times New Roman",serif;font-weight:600}
   </div>
  </div>
 </div>
+<div id="optPanel" role="dialog" aria-modal="true" aria-labelledby="optTitle"><div class="opt-win">
+<div class="rules-head"><h2 id="optTitle">Opzioni</h2><button id="closeOpt" class="alt">Chiudi</button></div>
+<label class="opt" for="tips"><span class="otxt"><b>Tooltip sulle pedine</b><small>Nome e valore al passaggio del mouse sulle pedine visibili.</small></span><input type="checkbox" role="switch" id="tips"><span class="sw" aria-hidden="true"></span></label>
+<label class="opt" for="clashWin"><span class="otxt"><b>Finestra dello scontro</b><small>Mostra per qualche secondo le due pedine e l’esito di ogni scontro.</small></span><input type="checkbox" role="switch" id="clashWin"><span class="sw" aria-hidden="true"></span></label>
+<label class="opt" for="cover"><span class="otxt"><b>Pedine coperte dopo lo scontro</b><small>Le pedine tornano coperte appena lo scontro è risolto; la finestra dello scontro resta sempre attiva.</small></span><input type="checkbox" role="switch" id="cover"><span class="sw" aria-hidden="true"></span></label>
+<label class="opt" for="order"><span class="otxt"><b>Valori bassi più forti</b><small>Inverte la numerazione dei gradi: 1 è il grado massimo, 10 il minimo.</small></span><input type="checkbox" role="switch" id="order"><span class="sw" aria-hidden="true"></span></label>
+</div></div>
 <div id="tip" role="tooltip"></div>
 <div id="clash" aria-live="polite"></div>
 <div id="handoff"><div class="box"><h2 id="handoffTitle">Cambio giocatore</h2><p id="handoffText">Passa il dispositivo all’altro giocatore.</p><button id="handoffGo">Sono pronto</button></div></div>
@@ -299,7 +321,7 @@ function init(keep){board=Array.from({length:N},()=>Array(N).fill(null));armies=
 function log(s){}
 let flashT=null;
 function flash(s){$('status').textContent=s;clearTimeout(flashT);flashT=setTimeout(status,2800)}
-let invert=false,coverAfter=false;
+let invert=false,coverAfter=false,clashWin=false;
 const dv=k=>(k==='B'||k==='F'||!invert)?String(k):String(11-Number(k));
 const INV={};
 function iconSrc(p){const key=iconIndex(p)+'_'+(p.side==='p'?'blue':'red');return(invert&&p.k!=='B'&&p.k!=='F'&&INV[key])||ICONS[key]}
@@ -380,7 +402,7 @@ function move(x,y,nx,ny){let p=at(x,y),q=at(nx,ny);if(!p)return;suggestedMove=nu
  if(aiMemory.humanMoves.length>80)aiMemory.humanMoves.shift();
  if(q)fight(p,q);else{board[y][x]=null;put(p,nx,ny);log(p.name+' ('+p.k+') avanza.')}
  selected=null;targets=[];endCheck();if(phase!=='over'){turn=aiSide;recordPosition(aiSide);status();render();locked=true;setTimeout(aiMove,350)}else recordPosition(turn);}
-function fight(att,def){fightCore(att,def);if(coverAfter)showClash(att,def)}
+function fight(att,def){fightCore(att,def);if(coverAfter||clashWin)showClash(att,def)}
 function fightCore(att,def){revealed.add(att.id);revealed.add(def.id);refreshAIMemory();
  if(def.v===-1){def.alive=false;board[def.y][def.x]=null;log(att.name+' cattura l’Aquila: vittoria della fazione '+sideName(att.side)+'.');phase='over';turn=att.side;return}
  if(def.v===0){if(att.v===3){def.alive=false;board[def.y][def.x]=null;board[att.y][att.x]=null;put(att,def.x,def.y);log('Il Geniere disinnesca e rimuove i Triboli.')}else{att.alive=false;board[att.y][att.x]=null;log(att.name+' attacca i Triboli e viene eliminato.')}return}
@@ -843,12 +865,18 @@ function showTip(c){
 $('board').addEventListener('mousemove',e=>{const c=e.target.closest&&e.target.closest('.cell');if(c&&c.dataset.tn)scheduleTip(c);else hideTip()});
 $('board').addEventListener('mouseleave',hideTip);
 $('tips').onchange=()=>{tipsOn=$('tips').checked;try{localStorage.setItem(TIPS_KEY,tipsOn?'1':'0')}catch(e){}hideTip()};
-const ORDER_KEY='deBelloCivili.ordine.v1',COVER_KEY='deBelloCivili.coperte.v1';
-$('cover').onchange=()=>{coverAfter=$('cover').checked;try{localStorage.setItem(COVER_KEY,coverAfter?'1':'0')}catch(e){}hideClash();render()};
+const ORDER_KEY='deBelloCivili.ordine.v1',COVER_KEY='deBelloCivili.coperte.v1',WIN_KEY='deBelloCivili.finestra.v1';
+function syncOpts(){const w=$('clashWin');w.checked=coverAfter||clashWin;w.disabled=coverAfter}
+$('clashWin').onchange=()=>{if(coverAfter){syncOpts();return}clashWin=$('clashWin').checked;try{localStorage.setItem(WIN_KEY,clashWin?'1':'0')}catch(e){}if(!clashWin)hideClash()};
+const openOpt=()=>{hideTip();$('optPanel').classList.add('open')},closeOpt=()=>$('optPanel').classList.remove('open');
+$('optBtn').onclick=openOpt;$('closeOpt').onclick=closeOpt;
+$('optPanel').addEventListener('click',e=>{if(e.target===$('optPanel'))closeOpt()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOpt()});
+$('cover').onchange=()=>{coverAfter=$('cover').checked;try{localStorage.setItem(COVER_KEY,coverAfter?'1':'0')}catch(e){}syncOpts();if(!coverAfter&&!clashWin)hideClash();render()};
 $('order').onchange=()=>{invert=$('order').checked;try{localStorage.setItem(ORDER_KEY,invert?'1':'0')}catch(e){}
  (invert?buildInv():Promise.resolve()).then(()=>{applyOrder();render();status()})};
-function loadOpts(){try{coverAfter=localStorage.getItem(COVER_KEY)==='1';invert=localStorage.getItem(ORDER_KEY)==='1'}catch(e){}
- $('cover').checked=coverAfter;$('order').checked=invert;applyOrder();if(invert)buildInv().then(()=>render())}
+function loadOpts(){try{coverAfter=localStorage.getItem(COVER_KEY)==='1';invert=localStorage.getItem(ORDER_KEY)==='1';clashWin=localStorage.getItem(WIN_KEY)==='1'}catch(e){}
+ $('cover').checked=coverAfter;syncOpts();$('order').checked=invert;applyOrder();if(invert)buildInv().then(()=>render())}
 function loadTips(){try{if(localStorage.getItem(TIPS_KEY)==='0')tipsOn=false}catch(e){}$('tips').checked=tipsOn}
 function loadLevel(){try{const v=localStorage.getItem(LEVEL_KEY);if(LEVELS[v])level=v}catch(e){}$('level').value=level}
 $('level').onchange=()=>{level=$('level').value;try{localStorage.setItem(LEVEL_KEY,level)}catch(e){}render();flash('Livello dell’IA: '+LEVELS[level].label+'.')};
