@@ -167,11 +167,14 @@ h1{font-family:"Cinzel",Georgia,"Times New Roman",serif;font-weight:600}
 #clash .vs{font:600 14px "Cinzel",Georgia,serif;color:#efd89d}
 #clash .res{display:block;margin-top:4px;color:#efd89d}
 .hrow{display:flex;align-items:center;justify-content:space-between}
-#optBtn{padding:3px 9px;display:inline-flex;align-items:center;justify-content:center;font-size:0}
+.hbtns{display:flex;gap:6px;align-items:center}
+.hbtns button{font-size:13px;text-shadow:none}
+#rules{padding:5px 11px}
+#optBtn{padding:3px 9px;display:inline-flex;align-items:center;justify-content:center;}
 #optPanel{display:none;position:fixed;inset:0;z-index:30;align-items:center;justify-content:center;padding:16px;background:#00000026}
 #optPanel.open{display:flex}
 .opt-win{width:min(460px,100%);max-height:90vh;overflow:auto;padding:18px 22px 10px;color:#f3ecd6;
- background:rgba(24,33,25,.70);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+ background:rgba(24,33,25,.80);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
  border:4px ridge #947647cc;box-shadow:0 14px 50px #000a}
 .opt-win .rules-head h2{font-size:23px}
 label.opt{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 2px;cursor:pointer;
@@ -201,9 +204,9 @@ label.opt:has(input:disabled){cursor:default}
 <section class="panel"><div class="boardwrap"><div id="board" class="board"></div></div>
 </section>
 <aside class="panel side">
-<div class="wide"><h2 class="hrow">Partita<button id="optBtn" class="alt icon" aria-label="Opzioni" title="Opzioni"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.2"/><circle cx="12" cy="12" r="2"/><path d="M12 5.8V10M12 14v4.2M5.8 12H10M14 12h4.2M7.6 7.6l2.9 2.9M13.5 13.5l2.9 2.9M16.4 7.6l-2.9 2.9M10.5 13.5l-2.9 2.9"/><path stroke-width="2.6" d="M12 1.8v2.2M12 20v2.2M1.8 12H4M20 12h2.2M4.8 4.8l1.6 1.6M17.6 17.6l1.6 1.6M19.2 4.8l-1.6 1.6M6.4 17.6l-1.6 1.6"/></svg></button></h2>
+<div class="wide"><h2 class="hrow">Partita<span class="hbtns"><button id="rules" class="alt">Istruzioni</button><button id="optBtn" class="alt icon" aria-label="Opzioni" title="Opzioni"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.2"/><circle cx="12" cy="12" r="2"/><path d="M12 5.8V10M12 14v4.2M5.8 12H10M14 12h4.2M7.6 7.6l2.9 2.9M13.5 13.5l2.9 2.9M16.4 7.6l-2.9 2.9M10.5 13.5l-2.9 2.9"/><path stroke-width="2.6" d="M12 1.8v2.2M12 20v2.2M1.8 12H4M20 12h2.2M4.8 4.8l1.6 1.6M17.6 17.6l1.6 1.6M19.2 4.8l-1.6 1.6M6.4 17.6l-1.6 1.6"/></svg></button></span></h2>
 <div id="status" class="status" style="margin-top:9px">Giocatore contro IA. La tua fazione è la Legio Caerulea.</div>
-<div class="actions"><button id="start">Inizia partita</button><button id="swap" class="alt">Scambia fazioni</button><button id="new" class="alt">Nuova partita</button><button id="suggest" disabled>Suggerisci</button><button id="rules" class="alt">Istruzioni</button></div></div>
+<div class="actions"><button id="start">Inizia partita</button><button id="swap" class="alt">Scambia fazioni</button><button id="new" class="alt">Nuova partita</button><button id="suggest" disabled>Suggerisci</button></div></div>
 <div class="wide row" id="levelBox"><label for="level">Livello IA</label><select id="level"><option value="facile">Facile</option><option value="normale" selected>Normale</option><option value="difficile">Difficile</option></select></div>
 <div class="wide" id="setupBox"><h2>Schieramento</h2>
 <p class="info">Clicca due pedine della tua zona per scambiarle, oppure trascinale.</p>
@@ -883,8 +886,9 @@ $('level').onchange=()=>{level=$('level').value;try{localStorage.setItem(LEVEL_K
 function fitLayout(){
  const m=document.querySelector('main');
  if(window.innerWidth<=900){m.style.gridTemplateColumns='';m.style.justifyContent='';return}
- const w=Math.max(260,Math.min(m.clientHeight,m.clientWidth-24-16-320));
- m.style.gridTemplateColumns=w+'px 320px';m.style.justifyContent='center';
+ const S=Math.round(Math.max(320,Math.min(400,m.clientWidth-24-16-m.clientHeight)));
+ const w=Math.max(260,Math.min(m.clientHeight,m.clientWidth-24-16-S));
+ m.style.gridTemplateColumns=w+'px '+S+'px';m.style.justifyContent='center';
 }
 window.addEventListener('resize',fitLayout);
 let appBooted=false;

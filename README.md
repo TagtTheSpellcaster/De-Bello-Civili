@@ -17,7 +17,7 @@ Gioco di strategia a informazione nascosta ambientato nell'antica Roma: due legi
 - Tre livelli di IA (facile, normale, difficile).
 - L'IA **non conosce** i gradi delle tue pedine coperte: li ipotizza solo da ciò che è visibile e dal tuo comportamento (vedi [L'intelligenza artificiale](#lintelligenza-artificiale)).
 - Tooltip con nome e valore sulle pedine visibili (le tue e quelle avversarie già rivelate), attivabili e disattivabili dalla finestra «Opzioni».
-- Finestra «Opzioni» (pulsante a ruota raggiata accanto al titolo «Partita»), semitrasparente, con interruttori on/off: tooltip, finestra dello scontro, pedine coperte dopo lo scontro, ordine di potenza. Si chiude con «Chiudi», con un clic all'esterno o con Esc.
+- Finestra «Opzioni» (pulsante a ruota raggiata accanto a «Istruzioni», nella riga del titolo «Partita»), semitrasparente (80%), con interruttori on/off: tooltip, finestra dello scontro, pedine coperte dopo lo scontro, ordine di potenza. Si chiude con «Chiudi», con un clic all'esterno o con Esc.
 - Opzione «Finestra dello scontro» (disattivata di default): mostra per circa 3,5 secondi le due pedine e l'esito di ogni scontro. Con «Pedine coperte dopo lo scontro» attiva, la finestra è sempre attiva e non si può disattivare.
 - Nessun registro degli eventi: le mosse dell'IA non vengono descritte a testo, perché indicherebbero il grado della pedina mossa.
 - Opzione «Pedine di nuovo coperte dopo lo scontro» (disattivata di default): vedi la sezione sulle informazioni nascoste.
