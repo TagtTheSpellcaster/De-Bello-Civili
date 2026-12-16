@@ -87,11 +87,11 @@ select{width:100%;background:#d9c99d}
 #handoff{display:none;position:fixed;inset:0;background:#081219ed;z-index:10;align-items:center;justify-content:center;padding:20px}
 #handoff .box{max-width:430px;text-align:center;background:#20343e;border:1px solid #c9a95e;border-radius:8px;padding:24px;box-shadow:0 12px 50px #0009}
 #handoff h2{color:#e4ca88;font:700 26px Georgia,serif;margin:0 0 12px}
-#rulesPanel{display:none;position:fixed;inset:0;z-index:20;background:#080e0bdc;
+#rulesPanel{display:none;position:fixed;inset:0;z-index:20;background:#00000026;
  align-items:center;justify-content:center;padding:16px}
 #rulesPanel.open{display:flex}
 .rules-scroll{width:min(850px,100%);max-height:90vh;overflow:auto;padding:22px 24px;
- color:#e9dfc5;background:linear-gradient(145deg,#343b2a,#1b251c);
+ color:#f3ecd6;background:linear-gradient(145deg,rgba(40,47,34,.80),rgba(22,31,23,.80));-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
  border:5px ridge #947647;box-shadow:0 16px 60px #000c}
 .rules-head{display:flex;align-items:center;justify-content:space-between;gap:12px;
  border-bottom:3px double #a68b56;padding-bottom:12px;margin-bottom:14px}
@@ -158,7 +158,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex:none;padding:6px
 .row label{margin:0;white-space:nowrap}
 .row select{flex:1;width:auto}
 h1{font-family:"Cinzel",Georgia,"Times New Roman",serif;font-weight:600}
-#tip{position:fixed;z-index:40;pointer-events:none;display:none;max-width:240px;padding:7px 12px 8px;
+#tip{position:fixed;z-index:40;pointer-events:none;display:none;max-width:310px;padding:8px 13px 9px;
  background:linear-gradient(145deg,#344030,#1c271e);border:1px solid #b99a58;border-radius:5px;
  box-shadow:0 6px 18px #000a,inset 0 0 0 2px #ffffff08;color:#f1ead9;font:13px/1.35 Georgia,serif;text-align:center}
 #clash{position:fixed;z-index:60;display:none;pointer-events:none;background:#1f2a21f2;border:1px solid #b99a58;border-radius:8px;
@@ -193,6 +193,8 @@ label.opt input:focus-visible+.sw{outline:2px solid #efd89d;outline-offset:2px}
 label.opt input:disabled+.sw{opacity:.55}
 label.opt:has(input:disabled){cursor:default}
 #tip b{display:block;color:#efd89d;font:600 14px/1.3 "Cinzel",Georgia,serif;letter-spacing:.5px}
+#tip .tl{display:block;margin-top:5px;text-align:left;font-size:12px;line-height:1.38;color:#e4dfcc}
+#tip .tl i{font-style:normal;color:#efd89d}
 #tip span{color:#c7c3ae;font-size:12px}
 #tip::after{content:"";position:absolute;left:var(--ax,50%);bottom:-6px;width:10px;height:10px;background:#1f2a21;
  border-right:1px solid #b99a58;border-bottom:1px solid #b99a58;transform:translateX(-50%) rotate(45deg)}
@@ -395,7 +397,7 @@ function render(){let root=$('board');root.innerHTML='';hideTip();
  if(lake(x,y)){b.classList.add('water');b.disabled=true;b.title='Zona d’acqua invalicabile';root.append(b);continue}
  let p=at(x,y);if(phase==='setup'&&y>=6)b.classList.add('setup-zone');if(selected&&selected.x===x&&selected.y===y)b.classList.add('selected');if(suggestedMove&&suggestedMove.fx===x&&suggestedMove.fy===y)b.classList.add('suggest-from');if(suggestedMove&&suggestedMove.x===x&&suggestedMove.y===y)b.classList.add('suggest-to');let t=targets.find(z=>z.x===x&&z.y===y);if(t)b.classList.add(t.attack?'attack':'move');
  if(p){let show=p.side===humanSide||(revealed.has(p.id)&&!coverAfter);let im=document.createElement('img');im.className='card';
- if(show){im.src=iconSrc(p);im.alt=p.name;b.dataset.tn=p.name;b.dataset.tv=dv(p.k)}
+ if(show){im.src=iconSrc(p);im.alt=p.name;b.dataset.tn=p.name;b.dataset.tv=dv(p.k);b.dataset.tk=p.k}
  else{im.src=ICONS[p.side==='p'?'back_blue':'back_red'];im.alt='Pedina coperta'}
  b.append(im)}
  b.addEventListener('click',()=>cell(x,y));root.append(b)}
@@ -879,6 +881,22 @@ function scheduleTip(c){
  tipPending=c;
  tipTimer=setTimeout(()=>{tipPending=null;if(c.isConnected)showTip(c)},TIP_DELAY);
 }
+const MOVE1='1 casella in orizzontale o verticale (no diagonali), non attraversa pedine, Triboli o acqua.';
+const FIGHT='elimina le pedine più deboli; a parità vengono eliminate entrambe.';
+const TRIB='contro i Triboli perde sempre: solo il Geniere li rimuove.';
+function tipInfo(k){
+ const q=(defs.find(d=>d.k===k)||{}).q;
+ const qty=['Dotazione',q+(q>1?' pedine':' pedina')+' per legione.'];
+ switch(k){
+  case '10':return [['Movimento',MOVE1],['Combattimento','è il grado più forte: '+FIGHT],['Eccezioni','lo Speculator lo elimina se lo attacca per primo; '+'attaccando i Triboli viene eliminato.'],['Uso','pedina preziosa: conviene tenerla nascosta e usarla contro gradi già rivelati.'],qty];
+  case '3':return [['Movimento',MOVE1],['Combattimento','contro le altre pedine vale il grado: '+FIGHT],['Eccezioni','è l\'unica pedina che disinnesca e rimuove i Triboli senza essere eliminata.'],['Uso','tienine alcuni per i Triboli sospetti (pedine che non si muovono mai).'],qty];
+  case '2':return [['Movimento','può percorrere più caselle libere in linea retta, in orizzontale o verticale; non attraversa pedine, Triboli o acqua.'],['Combattimento',FIGHT],['Eccezioni',TRIB],['Uso','pedina da esplorazione: attaccando una pedina sconosciuta ne rivela il grado. Un movimento di più caselle la identifica come Legionario.'],qty];
+  case '1':return [['Movimento',MOVE1],['Combattimento','è il grado più debole: perde contro qualsiasi pedina, sia che attacchi sia che venga attaccato.'],['Eccezioni','se attacca per primo il Legato lo elimina; se è il Legato ad attaccarlo, lo Speculator perde.'],['Uso','da tenere vicino alle pedine che potrebbero essere il Legato avversario.'],qty];
+  case 'B':return [['Movimento','nessuno: è immobile e non può attaccare.'],['Combattimento','elimina qualsiasi pedina che lo attacca.'],['Eccezioni','solo il Geniere lo rimuove senza essere eliminato.'],['Uso','difesa dell\'Aquila e trappola per gli attaccanti.'],qty];
+  case 'F':return [['Movimento','nessuno: è immobile e non può attaccare.'],['Combattimento','qualsiasi pedina che la attacca la cattura.'],['Eccezioni','nessuna: la sua cattura decide la partita.'],['Uso','va protetta con i Triboli e con pedine forti.'],qty];
+  default:return [['Movimento',MOVE1],['Combattimento',FIGHT],['Eccezioni',TRIB+' Lo Speculator che attacca il Legato lo elimina, ma contro questa pedina perde.'],qty];
+ }
+}
 function showTip(c){
  if(!tipsOn||(drag&&drag.moved)){hideTip();return}
  if(tipCell===c)return;
@@ -886,7 +904,9 @@ function showTip(c){
  t.textContent='';
  const n=document.createElement('b');n.textContent=c.dataset.tn;
  const v=document.createElement('span');v.textContent='Valore: '+k+(k==='B'||k==='F'?' · immobile':'');
- t.append(n,v);t.className='';t.style.display='block';
+ t.append(n,v);
+ for(const [lab,txt] of tipInfo(c.dataset.tk)){const d=document.createElement('span');d.className='tl';
+  const i=document.createElement('i');i.textContent=lab+': ';d.append(i,document.createTextNode(txt));t.append(d)}t.className='';t.style.display='block';
  const r=c.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight;
  const left=Math.min(Math.max(8,r.left+r.width/2-w/2),window.innerWidth-w-8);
  let top=r.top-h-10,below=false;
@@ -904,7 +924,7 @@ $('clashWin').onchange=()=>{if(coverAfter){syncOpts();return}clashWin=$('clashWi
 const openOpt=()=>{hideTip();$('optPanel').classList.add('open')},closeOpt=()=>$('optPanel').classList.remove('open');
 $('optBtn').onclick=openOpt;$('closeOpt').onclick=closeOpt;
 $('optPanel').addEventListener('click',e=>{if(e.target===$('optPanel'))closeOpt()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOpt()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeOpt();$('rulesPanel').classList.remove('open')}});
 $('cover').onchange=()=>{coverAfter=$('cover').checked;try{localStorage.setItem(COVER_KEY,coverAfter?'1':'0')}catch(e){}syncOpts();if(!coverAfter&&!clashWin)hideClash();render()};
 $('order').onchange=()=>{invert=$('order').checked;try{localStorage.setItem(ORDER_KEY,invert?'1':'0')}catch(e){}
  (invert?buildInv():Promise.resolve()).then(()=>{applyOrder();render();status()})};
